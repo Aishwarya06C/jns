@@ -18,20 +18,20 @@ pipeline {
 
         stage('Static Verification') {
             steps {
-                bat 'mvn validate'
+                sh 'mvn validate'
             }
         }
 
         stage('Compilation & Automated Testing') {
             steps {
-                bat 'mvn clean package'
+                sh 'mvn clean package'
             }
         }
 
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube-Local') {
-                    bat 'mvn sonar:sonar'
+                    sh 'mvn sonar:sonar'
                 }
             }
         }
