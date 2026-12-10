@@ -10,7 +10,7 @@ pipeline {
 
     environment {
         // CHANGE TO YOUR DOCKER HUB REPOSITORY
-        DOCKER_REPO = 'ai5hu/lab10
+        DOCKER_REPO = 'ai5hu/lab10'
 '
     }
 
