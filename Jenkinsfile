@@ -1,15 +1,12 @@
-
 pipeline {
     agent any
 
     tools {
-        // CHANGE TO YOUR JENKINS TOOL NAMES
         jdk 'JDK17'
         maven 'Maven'
     }
 
     environment {
-        // CHANGE TO YOUR DOCKER HUB REPOSITORY
         DOCKER_REPO = 'ai5hu/lab10'
     }
 
@@ -39,8 +36,6 @@ pipeline {
             }
         }
 
-        // NEW DOCKER STAGES
-
         stage('Docker Image Build') {
             steps {
                 sh "docker build -t ${DOCKER_REPO}:${BUILD_NUMBER} ."
@@ -63,16 +58,10 @@ pipeline {
                     )
                 ]) {
                     sh '''
-                        powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "$env:DOCKER_PASSWORD | docker login --username $env:DOCKER_USERNAME --password-stdin; exit $LASTEXITCODE"
-
-                        if errorlevel 1 exit /b 1
-
-                        docker push ${DOCKER_REPO}:${BUILD_NUMBER}
-                        if errorlevel 1 exit /b 1
-
-                        docker push ${DOCKER_REPO}:latest
-                        if errorlevel 1 exit /b 1
-
+                        set -e
+                        echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
+                        docker push "${DOCKER_REPO}:${BUILD_NUMBER}"
+                        docker push "${DOCKER_REPO}:latest"
                         docker logout
                     '''
                 }
