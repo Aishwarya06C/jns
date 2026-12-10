@@ -67,10 +67,10 @@ pipeline {
 
                         if errorlevel 1 exit /b 1
 
-                        docker push %DOCKER_REPO%:%BUILD_NUMBER%
+                        docker push ${DOCKER_REPO}:${BUILD_NUMBER}
                         if errorlevel 1 exit /b 1
 
-                        docker push %DOCKER_REPO%:latest
+                        docker push ${DOCKER_REPO}:latest
                         if errorlevel 1 exit /b 1
 
                         docker logout
