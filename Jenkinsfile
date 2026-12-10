@@ -23,13 +23,13 @@ pipeline {
 
         stage('Maven Validate') {
             steps {
-                bat 'mvn validate'
+                sh 'mvn validate'
             }
         }
 
         stage('Maven Clean Package') {
             steps {
-                bat 'mvn clean package'
+                sh 'mvn clean package'
             }
         }
 
@@ -43,13 +43,13 @@ pipeline {
 
         stage('Docker Image Build') {
             steps {
-                bat 'docker build -t %DOCKER_REPO%:%BUILD_NUMBER% .'
+                sh 'docker build -t %DOCKER_REPO%:%BUILD_NUMBER% .'
             }
         }
 
         stage('Docker Image Tag') {
             steps {
-                bat 'docker tag %DOCKER_REPO%:%BUILD_NUMBER% %DOCKER_REPO%:latest'
+                sh 'docker tag %DOCKER_REPO%:%BUILD_NUMBER% %DOCKER_REPO%:latest'
             }
         }
 
@@ -62,7 +62,7 @@ pipeline {
                         passwordVariable: 'DOCKER_PASSWORD'
                     )
                 ]) {
-                    bat '''
+                    sh '''
                         powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "$env:DOCKER_PASSWORD | docker login --username $env:DOCKER_USERNAME --password-stdin; exit $LASTEXITCODE"
 
                         if errorlevel 1 exit /b 1
