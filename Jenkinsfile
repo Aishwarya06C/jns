@@ -49,7 +49,7 @@ pipeline {
 
         stage('Docker Image Tag') {
             steps {
-                sh 'docker tag %DOCKER_REPO%:%BUILD_NUMBER% %DOCKER_REPO%:latest'
+                sh "docker tag ${DOCKER_REPO}:${BUILD_NUMBER} ${DOCKER_REPO}:latest"
             }
         }
 
